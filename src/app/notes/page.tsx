@@ -198,6 +198,128 @@ Profit growth 10Years > 15`}</code>
   );
 };
 
+// Appended static section: Multibagger Stocks summary & Screener.in queries
+const MultibaggerStocksSection = () => {
+  return (
+    <div className="prose prose-sm sm:prose lg:prose-lg xl:prose-xl mx-auto mt-12 pt-8 border-t">
+      <h2 className="text-2xl font-bold mb-3 mt-4">
+        Summary of <em>Multibagger Stocks</em> (Prasenjit Paul)
+      </h2>
+      <p className="mb-4 leading-relaxed">
+        <em>Multibagger Stocks: How to Multiply Wealth in the Share Market</em> argues that only
+        fundamentally strong companies can multiply wealth many times over. This summary draws on
+        the publisher’s description and a reader’s chapter notes, not the full book.
+      </p>
+
+      <h3 className="text-xl font-bold mb-2 mt-3">Core Ideas</h3>
+      <ol className="list-decimal list-inside space-y-2 mb-6">
+        <li>
+          <strong>Two Engines of Return:</strong> Earnings growth combined with a rising PE ratio.
+          Expanding margins matter more than sales growth, helped by pricing power, backward
+          integration and industry tailwinds.
+        </li>
+        <li>
+          <strong>Where to Look:</strong> Micro and small caps with a low base, a large opportunity
+          and little institutional ownership. SME IPOs are one source of ideas.
+        </li>
+        <li>
+          <strong>What to Avoid:</strong>
+          <ul className="list-disc list-inside ml-6 mt-1 space-y-1">
+            <li>High or rising debt and volatile margins</li>
+            <li>Weak or falling promoter holding, and pledged shares</li>
+            <li>Cyclical or hard-to-understand businesses, and social media hype</li>
+          </ul>
+        </li>
+        <li>
+          <strong>When to Sell:</strong> When the PE becomes excessive or your original reasons no
+          longer hold, not just because the price fell. Don’t average down.
+        </li>
+      </ol>
+
+      <h2 className="text-2xl font-bold mb-3 mt-6 border-t pt-6">
+        Screener.in Queries for <em>Multibagger Stocks</em>
+      </h2>
+      <p className="mb-4 leading-relaxed">
+        These queries are an interpretation of the book’s ideas, not formulas from the book. Adjust
+        the growth and valuation cut-offs as needed.
+      </p>
+      <ol className="list-decimal list-inside space-y-3">
+        <li>
+          <strong>Core quality filter:</strong>
+          <pre className="bg-muted p-4 rounded-md overflow-x-auto text-sm font-mono mt-2">
+            <code>{`Market Capitalization < 5000 AND
+Debt to equity < 0.3 AND
+Promoter holding > 50 AND
+Pledged percentage = 0 AND
+Return on equity > 12 AND
+Return on capital employed > 12 AND
+Cash from operations last year > 0`}</code>
+          </pre>
+        </li>
+        <li>
+          <strong>Margin expansion (the main trigger):</strong>
+          <pre className="bg-muted p-4 rounded-md overflow-x-auto text-sm font-mono mt-2">
+            <code>{`Market Capitalization < 5000 AND
+OPM last year > OPM preceding year AND
+NPM last year > NPM preceding year AND
+OPM last year > OPM 5Year AND
+Profit growth 3Years > 15 AND
+Debt to equity < 0.3 AND
+Promoter holding > 50 AND
+Pledged percentage = 0`}</code>
+          </pre>
+        </li>
+        <li>
+          <strong>Early-stage micro caps:</strong>
+          <pre className="bg-muted p-4 rounded-md overflow-x-auto text-sm font-mono mt-2">
+            <code>{`Market Capitalization < 500 AND
+Sales growth 3Years > 15 AND
+Profit growth 3Years > 20 AND
+Debt to equity < 0.3 AND
+Promoter holding > 50 AND
+Pledged percentage = 0 AND
+Change in promoter holding 3Years >= 0 AND
+Return on capital employed > 15`}</code>
+          </pre>
+        </li>
+        <li>
+          <strong>Room for PE expansion:</strong>
+          <pre className="bg-muted p-4 rounded-md overflow-x-auto text-sm font-mono mt-2">
+            <code>{`Price to Earning < Industry PE AND
+Price to Earning > 0 AND
+Profit growth 3Years > 20 AND
+OPM last year > OPM preceding year AND
+Debt to equity < 0.3 AND
+Promoter holding > 50 AND
+Pledged percentage = 0 AND
+Up from 52w low > 20`}</code>
+          </pre>
+        </li>
+        <li>
+          <strong>Manual Verification (Crucial Step):</strong>
+          <ul className="list-disc list-inside ml-6 mt-1 space-y-1">
+            <li>
+              A screener can’t judge moat, pricing power, entry barriers or cyclicality, so read
+              the <strong>annual reports</strong>.
+            </li>
+            <li>
+              Check that <strong>operating cash flow</strong> has been positive over several years,
+              and watch for profits inflated just before an IPO.
+            </li>
+            <li>
+              For <strong>Banks / NBFCs</strong>, drop the debt filter and assess them separately.
+            </li>
+            <li>
+              Small caps can be illiquid and fall sharply, so treat results as a research
+              shortlist, not a buy list.
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  );
+};
+
 export default async function IndianStockScreeningStrategyDocPage() {
   let docContent;
   let error;
@@ -255,6 +377,7 @@ export default async function IndianStockScreeningStrategyDocPage() {
             )}
 
             <UnusualBillionairesSection />
+            <MultibaggerStocksSection />
           </div>
         </CardContent>
       </Card>
